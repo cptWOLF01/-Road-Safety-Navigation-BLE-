@@ -1,0 +1,29 @@
+name: Android verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test -- --runInBand
+      - run: bash gradlew :app:assembleDebug :app:bundleRelease
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: navsafe-unsigned-release
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error

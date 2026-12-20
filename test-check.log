@@ -1,0 +1,14 @@
+
+> bluetooth@0.0.1 test
+> jest --runInBand
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+PASS __tests__/App.test.tsx (10.38 s)
+  √ opens in scan-only mode and shows privacy limits (6082 ms)
+  √ distance accounts for pending GPS and units (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        12.349 s
+Ran all test suites.
